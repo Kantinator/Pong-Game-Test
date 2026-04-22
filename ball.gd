@@ -9,8 +9,8 @@ var screenSize: Vector2
 var direction: Vector2
 var speed: int = INITIAL_SPEED
 var angle: float
-var id: int
-var node_ref = instance_from_id(36188456416)
+var nodeId: int
+var node_ref
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -23,20 +23,18 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	var collision = move_and_collide(direction * speed * delta)
 	if collision:
-		if collision.get_collider_id() == 36188456416:
+		nodeId = collision.get_collider_id()
+		print(nodeId)
+		if nodeId == 36087793114 || nodeId == 36138124765:
+			node_ref = instance_from_id(nodeId)
 			if node_ref and node_ref is Node2D:
 				var pos = node_ref.global_position
 				var collisionPoint = collision.get_position()
 				var relativeCollisionPoint = collisionPoint.y - pos.y
-				print(relativeCollisionPoint)
-				if relativeCollisionPoint > -140 and relativeCollisionPoint < -90:
-					print(1)
-				elif relativeCollisionPoint > 40 and relativeCollisionPoint < 100:
-					print(3)
-				else:
-					print(2)
+				var paddleZoneHit = get_paddle_zone(relativeCollisionPoint)
+				print(paddleZoneHit)
+				speed += 100
 		direction = direction.bounce(collision.get_normal())
-		
 	#position.x += directionX * speedX * delta
 	#position.y += directionY * speedY * delta
 
@@ -46,5 +44,10 @@ func get_random_direction() ->	Vector2:
 	new_direction.y = randf_range(-1, 1)
 	return new_direction.normalized()
 
-func get_paddle_zone() -> int:
-	
+func get_paddle_zone(relCollPoint) -> int:
+	if relCollPoint > -140 and relCollPoint < -90:
+		return 1
+	elif relCollPoint > 40 and relCollPoint < 100:
+		return 2
+	else:
+		return 3
