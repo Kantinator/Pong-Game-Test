@@ -1,14 +1,20 @@
 [gd_scene format=3 uid="uid://dvledbe6i4y88"]
 
 [ext_resource type="Texture2D" uid="uid://bpasn4wa24kjk" path="res://icon.svg" id="1_6eo5e"]
+[ext_resource type="Script" uid="uid://f67u4f43x6s1" path="res://game_manager.gd" id="1_vpggq"]
 [ext_resource type="PackedScene" uid="uid://c2ef17bl03xte" path="res://character.tscn" id="2_aees8"]
 [ext_resource type="PackedScene" uid="uid://xmml11ccbknv" path="res://opponent.tscn" id="2_gx6sy"]
 [ext_resource type="PackedScene" uid="uid://dhi8ykmkjgt81" path="res://ball.tscn" id="3_rnkuw"]
+[ext_resource type="PackedScene" uid="uid://qwdghkh3mher" path="res://goal.tscn" id="5_16g40"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_px5sl"]
 size = Vector2(128, 128)
 
-[node name="Node2D" type="Node2D" unique_id=436355165]
+[node name="Game" type="Node2D" unique_id=436355165]
+
+[node name="Game Manager" type="Node2D" parent="." unique_id=17976252]
+unique_name_in_owner = true
+script = ExtResource("1_vpggq")
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=1191296957]
 scroll_offset = Vector2(65, 64)
@@ -56,3 +62,30 @@ position = Vector2(983, 314)
 
 [node name="Ball" parent="." unique_id=177916736 instance=ExtResource("3_rnkuw")]
 position = Vector2(-11, -9)
+
+[node name="Goal Right" parent="." unique_id=2065698807 instance=ExtResource("5_16g40")]
+position = Vector2(1174, 35)
+script = null
+
+[node name="Goal Left" parent="." unique_id=110415822 instance=ExtResource("5_16g40")]
+position = Vector2(-23, 29)
+script = null
+
+[node name="PlayerScore" type="RichTextLabel" parent="." unique_id=2024183245]
+unique_name_in_owner = true
+offset_left = 134.0
+offset_top = 59.0
+offset_right = 267.0
+offset_bottom = 88.0
+text = "Player score: 0"
+
+[node name="CPU Score" type="RichTextLabel" parent="." unique_id=1119415971]
+unique_name_in_owner = true
+offset_left = 976.0
+offset_top = 59.0
+offset_right = 1114.0
+offset_bottom = 99.0
+text = "CPU Score: 0"
+
+[connection signal="body_entered" from="Goal Right" to="Ball" method="_on_goal_right_body_entered"]
+[connection signal="body_entered" from="Goal Left" to="Ball" method="_on_goal_left_body_entered"]

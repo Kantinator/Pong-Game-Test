@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Ponglike"
-run/main_scene="uid://dvledbe6i4y88"
+run/main_scene="uid://3depl1k4hjd1"
 config/features=PackedStringArray("4.6", "Forward Plus")
 boot_splash/bg_color=Color(0, 0, 0, 1)
 config/icon="res://icon.svg"
