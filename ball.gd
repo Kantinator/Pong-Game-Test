@@ -29,11 +29,11 @@ func _process(delta: float) -> void:
 		if nodeId == 36087793114 || nodeId == 36138124765:
 			node_ref = instance_from_id(nodeId)
 			if node_ref and node_ref is Node2D:
-				#var pos = node_ref.global_position
-				#var collisionPoint = collision.get_position()
-				#var relativeCollisionPoint = collisionPoint.y - pos.y
-				#var paddleZoneHit = get_paddle_zone(relativeCollisionPoint)
-				#print(paddleZoneHit)
+				var pos = node_ref.global_position
+				var collisionPoint = collision.get_position()
+				var relativeCollisionPoint = collisionPoint.y - pos.y
+				var paddleZoneHit = get_paddle_zone(relativeCollisionPoint)
+				print(paddleZoneHit)
 				speed += 100
 		direction = direction.bounce(collision.get_normal())
 	#position.x += directionX * speedX * delta
@@ -59,11 +59,11 @@ func _on_goal_left_body_entered(body: Node2D) -> void:
 	screenSize = get_viewport_rect().size
 	position = Vector2(screenSize.x/2, screenSize.y/2)
 	direction = get_random_direction()
-	game_manager.add_score_P1()
+	game_manager.add_score_P2()
 
 func _on_goal_right_body_entered(body: Node2D) -> void:
 	await get_tree().create_timer(0.7).timeout
 	screenSize = get_viewport_rect().size
 	position = Vector2(screenSize.x/2, screenSize.y/2)
 	direction = get_random_direction()
-	game_manager.add_score_P2()
+	game_manager.add_score_P1()
